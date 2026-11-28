@@ -73,6 +73,7 @@
               {{ ntfy_container_network }}
           register: ntfy_network_deletion_result
           changed_when: ntfy_container_network in ntfy_network_deletion_result.stdout
+          failed_when: ntfy_network_deletion_result.rc != 0 and 'not found' not in ntfy_network_deletion_result.stderr
 
 - name: Check existence of ntfy local data path
   ansible.builtin.stat:
