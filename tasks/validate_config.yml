@@ -16,6 +16,8 @@
     - { "old": "ntfy_attachment_cache_dir_path", "new": "ntfy_attachment_cache_path" }
     - { "old": "ntfy_http_header_content_permission_policy", "new": "ntfy_http_header_permissions_policy" }
     - { "old": "ntfy_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "ntfy_http_header_xss_protection", "new": "<removed> (deprecated; use ntfy_http_header_content_security_policy instead)" }
+    - { "old": "ntfy_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
     - { "old": "ntfy_credentials", "new": "<superseded by `ntfy_auth_users_custom`, which expects bcrypt password hashes instead of plaintext passwords - see the role's documentation>" }
 
 - name: Fail if required ntfy settings not defined
